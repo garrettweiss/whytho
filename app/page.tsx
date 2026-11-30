@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { PoliticianDirectory } from "@/components/home/politician-directory";
 import { faceBody, faceDisplay } from "@/components/home/fonts";
 import { getDirectoryPage } from "@/lib/directory/server";
+import { getHomeQuestions } from "@/lib/home/questions";
+import { HomeFollowingProvider } from "@/components/home/home-following";
+import { HomeQuestions } from "@/components/home/home-questions";
 import styles from "@/components/home/home.module.css";
 
 export const revalidate = 300;
@@ -11,14 +14,19 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const initialPage = await getDirectoryPage({ q: "", state: "", office: "" }, undefined, true);
+  const [initialPage, questions] = await Promise.all([
+    getDirectoryPage({ q: "", state: "", office: "" }, undefined, true),
+    getHomeQuestions().catch(error => {
+      console.error("Homepage questions unavailable", error);
+      return null;
+    }),
+  ]);
   return <main className={`${styles.theme} ${styles.shell} ${faceDisplay.variable} ${faceBody.variable}`}>
     <div className={styles.container}>
-      <section className={styles.hero} aria-labelledby="home-title">
-        <h1 id="home-title">Who do you want an answer from?</h1>
-        <p>Find a politician. Ask a question. Vote for the questions you want answered.</p>
-      </section>
-      <PoliticianDirectory initialPage={initialPage} homepage />
+      <HomeFollowingProvider>
+        <HomeQuestions questions={questions ?? []} unavailable={questions === null} suggestedRecipients={initialPage.people.slice(0, 5).map(({ slug, full_name, office, state }) => ({ slug, full_name, office, state }))} />
+        <PoliticianDirectory initialPage={initialPage} homepage />
+      </HomeFollowingProvider>
       <section id="how-it-works" className={styles.howItWorks} aria-labelledby="how-title">
         <h2 id="how-title">Your questions.<br />On the record.</h2>
         <div className={styles.steps}>

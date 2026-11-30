@@ -29,10 +29,11 @@ export function HomeNavigation({ loggedIn, loading, politicianMode, canUsePoliti
   }, [open]);
   return (
     <header className={`${styles.theme} ${styles.header} ${faceDisplay.variable} ${faceBody.variable}`}>
-      <a className={styles.skipLink} href={skipTarget ?? (isHome ? "#find-politician" : "#profile-questions")}>{skipLabel ?? (isHome ? "Skip to search" : "Skip to questions")}</a>
+      <a className={styles.skipLink} href={skipTarget ?? (isHome ? "#home-title" : "#profile-questions")}>{skipLabel ?? "Skip to questions"}</a>
       <div className={styles.headerInner}>
         <Link href="/" className={styles.logo} aria-label="WhyTho home">whytho?</Link>
         <nav className={styles.desktopNav} aria-label="Main navigation">
+          {isHome && <a href="#following">Following</a>}
           <a href={searchHref} aria-current={isHome ? "page" : undefined}>Find a politician</a>
           <a href={howHref}>How it works</a>
           <Link href="/verify">For politicians</Link>
@@ -42,6 +43,7 @@ export function HomeNavigation({ loggedIn, loading, politicianMode, canUsePoliti
           <div ref={disclosure} className={styles.navDisclosure}>
             <button ref={toggle} className={styles.menuToggle} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="home-navigation" onClick={() => setOpen(!open)}><span aria-hidden="true">{open ? "×" : "☰"}</span></button>
             {open && <nav id="home-navigation" className={styles.mobileNav} aria-label="More navigation" onClick={() => setOpen(false)}>
+              {isHome && <a href="#following">Following</a>}
               <a href={searchHref}>Find a politician</a><a href={howHref}>How it works</a><Link href="/federal">U.S. officials</Link><Link href="/leaderboard">Leaderboard</Link><Link href="/races">Elections</Link><Link href="/verify">For politicians</Link>
               {canUsePoliticianMode && <><Link href="/dashboard">Politician dashboard</Link><button type="button" onClick={() => { onToggleMode?.(); setOpen(false); requestAnimationFrame(() => toggle.current?.focus()); }}>{politicianMode ? "Switch to citizen view" : "Switch to politician mode"}</button></>}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Sign-out must use a full navigation without prefetching. */}

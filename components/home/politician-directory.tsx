@@ -7,6 +7,7 @@ import type { DirectoryFilters, DirectoryPage, DirectoryPerson } from "@/lib/dir
 import { OFFICES, parseDirectorySearch } from "@/lib/directory/search";
 import { allowedOfficeValues, federalChamberOffice, constrainDirectoryFilters, directoryContextDefaults, type DirectoryContext } from "@/lib/directory/scope";
 import { STATES, stateByCode } from "@/lib/search/states";
+import { FollowPoliticianButton } from "./home-following";
 import styles from "./home.module.css";
 
 const directoryHistory = new Map<string, { key: string; page: DirectoryPage; scroll: number }>();
@@ -27,13 +28,18 @@ function periodLabel(week: number) {
   return `${format.format(monday)} to ${format.format(sunday)}, ${year}`;
 }
 
-function PortraitCard({ person, index }: { person: DirectoryPerson; index: number }) {
+function PortraitCard({ person, index, homepage }: { person: DirectoryPerson; index: number; homepage: boolean }) {
   const [failed, setFailed] = useState(false);
   const responded = person.replyCount > 0;
   const state = stateByCode(person.state ?? "")?.name ?? person.state;
   const initials = person.full_name.split(/\s+/).map(p => p[0]).slice(0, 2).join("");
-  return <li className={styles.personItem}>
-    <Link href={person.questionCount > 0 ? `/${person.slug}` : `/${person.slug}#ask-question`} prefetch={false} className={`${styles.person} ${responded ? styles.responded : ""}`} data-person-id={person.id}>
+  const href = person.questionCount > 0 ? `/${person.slug}` : `/${person.slug}#ask-question`;
+  const className = `${styles.person} ${responded ? styles.responded : ""} ${homepage ? styles.homePortrait : ""}`;
+  const name = homepage ? <div className={styles.homePortraitName}>
+    <h3><Link href={href} prefetch={false} className={styles.homePortraitLink} data-person-id={person.id}>{person.full_name}</Link></h3>
+    <FollowPoliticianButton person={person} />
+  </div> : <h3>{person.full_name}</h3>;
+  const content = <>
       <div className={styles.photo}>
         {/* Native images avoid proxying arbitrary civic-photo hosts through our server. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,13 +47,16 @@ function PortraitCard({ person, index }: { person: DirectoryPerson; index: numbe
       </div>
       <div className={styles.personMeta}>
         <p className={styles.office}>{person.is_candidate ? `${person.incumbent_challenge === "I" ? "Incumbent · " : ""}Candidate · ` : ""}{person.office || "Public official"}</p>
-        <h3>{person.full_name}</h3>
+        {name}
         <p className={styles.place}>{[person.office === "Mayor" ? person.district : null, person.state === "DC" && person.district ? null : state, person.party].filter(Boolean).join(" · ")}</p>
         <div className={styles.record}>{responded ? <Check size={16} aria-hidden="true" /> : <span aria-hidden="true">○</span>}<span>{responded ? "Official response recorded" : person.questionCount > 0 ? "No official response recorded" : "No questions yet"}</span></div>
         {person.questionCount > 0 && <p className={styles.recordDetail}>{person.questionCount} {person.questionCount === 1 ? "question" : "questions"} in this week’s record</p>}
         <span className={styles.cardAction}>{person.questionCount > 0 ? "View questions" : "Be the first to ask"} <ArrowRight size={17} aria-hidden="true" /></span>
       </div>
-    </Link>
+  </>;
+  return <li className={styles.personItem}>
+    {homepage ? <div className={className}>{content}</div>
+      : <Link href={href} prefetch={false} className={className} data-person-id={person.id}>{content}</Link>}
   </li>;
 }
 
@@ -225,6 +234,7 @@ export function PoliticianDirectory({ initialPage, context, homepage = false }: 
   const activeFilters = keyOf(filters) !== keyOf(defaults);
   return <>
     <section className={styles.searchArea} aria-label="Find a politician">
+      {homepage && <h2 className={styles.homeSearchTitle}>Find a politician</h2>}
       <form id="find-politician" role="search" className={styles.searchForm} onSubmit={event => { event.preventDefault(); search(text); }}>
         <Search size={25} aria-hidden="true" />
         <label className={styles.srOnly} htmlFor="politician-search">Search by name, state, or office</label>
@@ -251,7 +261,7 @@ export function PoliticianDirectory({ initialPage, context, homepage = false }: 
       </div>
       <p className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
       <ul className={`${styles.people} ${colors ? styles.showColors : ""}`} aria-label="Politicians" aria-busy={busy} onClick={savePosition} onKeyDown={event => { if (event.key === "Enter") savePosition(); }}>
-        {page.people.map((person, index) => <PortraitCard key={person.id} person={person} index={index} />)}
+        {page.people.map((person, index) => <PortraitCard key={person.id} person={person} index={index} homepage={homepage} />)}
       </ul>
       {!busy && !error && page.people.length === 0 && <div className={styles.emptyState}><h3>No politicians match these filters.</h3><p>Try a different name, state, or office.</p><button onClick={() => { setText(""); apply(defaults); }}>{context ? "Reset this directory" : "Show all politicians"}</button>{!context && filters.office !== "mayor" && <Link className={styles.clearFilters} href="/suggest-mayor">Suggest a missing mayor</Link>}</div>}
       <div className={styles.loadArea} onFocusCapture={() => { automaticRef.current = false; setAutomatic(false); }}>
