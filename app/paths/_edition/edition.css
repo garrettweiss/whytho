@@ -1,0 +1,263 @@
+.explore .paths.concerns.issues.edition {
+  --ink: #161619;
+  --accent: #c72731;
+  --wash: #ffecee;
+  --pop: white;
+  --line: #d8d8db;
+  --muted: #55555e;
+  background: white;
+  & .logo,
+  & h1,
+  & h2 {
+    font-family: var(--font-face-display), Impact, sans-serif;
+    letter-spacing: 0;
+    line-height: 1.12;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  & .logo {
+    color: var(--accent);
+    padding: 0;
+    font-size: clamp(32px, 4vw, 55px);
+  }
+  & .logo span {
+    color: var(--ink);
+  }
+  & .cta {
+    background: var(--ink);
+  }
+  & .primaryColumn:has(> .switchFeed) > .switchFeed {
+    background: white;
+  }
+  & .primaryColumn:has(> .switchFeed) > h1 {
+    font-size: clamp(29px, 4.3vw, 60px);
+  }
+  & form.search:not(#ask-question form) button {
+    background: var(--ink);
+    color: white;
+  }
+  & .areaKinds {
+    border-color: #dfbfc1;
+  }
+  & .issueLinks a[aria-current] {
+    background: var(--wash);
+  }
+  & .entry .portrait {
+    outline-color: var(--wash);
+  }
+  & .entry img {
+    filter: grayscale(1);
+  }
+  & .entry h3 {
+    font:
+      bold clamp(23px, 2.3vw, 33px)/1.12 Georgia,
+      serif;
+    letter-spacing: -0.035em;
+  }
+  & .entry h3 a:hover,
+  & .recordName a:hover {
+    color: var(--accent);
+  }
+  & .peopleHits {
+    padding-block: 22px;
+    border-bottom: 2px solid var(--ink);
+    display: grid;
+    gap: 14px;
+  }
+  & .questionTitle {
+    margin-top: 24px;
+  }
+  & .story h1 span {
+    color: var(--accent);
+  }
+  & .onRecord {
+    margin: 40px auto 75px;
+    --paper: white;
+  }
+  & .recordHead,
+  & .recordTools,
+  & .recordName,
+  & .recordTools label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: space-between;
+  }
+  & .recordHead {
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  & .recordHead h1 {
+    font-size: clamp(32px, 3.6vw, 50px);
+    color: var(--ink);
+  }
+  & .recordHead p {
+    margin-top: 7px;
+    color: var(--muted);
+  }
+  & .recordTools {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  & .recordTools label {
+    cursor: pointer;
+    gap: 8px;
+    min-height: 44px;
+  }
+  & .recordTools input {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+  }
+  & .colorToggle {
+    border: 1px solid var(--ink);
+    border-radius: 30px;
+    padding: 10px 16px;
+  }
+  & .colorToggle[aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+  }
+  & .recordFilter {
+    padding-bottom: 20px;
+  }
+  & .portraitGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 42px 22px;
+  }
+  & .portraitGrid li {
+    border-top: 2px solid var(--line);
+    padding-top: 12px;
+    min-width: 0;
+  }
+  & .portraitGrid li:is(:hover, :focus-within) {
+    border-color: var(--accent);
+  }
+  & .recordPhoto {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.14;
+    background: var(--wash);
+    font: 60px var(--font-face-display);
+    color: var(--accent);
+    overflow: hidden;
+    margin-bottom: 16px;
+    border-radius: 14px;
+  }
+  & .recordPhoto img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 50% 22%;
+    filter: grayscale(1);
+  }
+  & .portraitGrid[data-colors="true"] img,
+  & li:is(:hover, :focus-within) .recordPhoto img {
+    filter: none;
+  }
+  & .recordName {
+    gap: 5px;
+    margin: 3px 0 6px;
+  }
+  & .recordName h2 {
+    font-size: clamp(26px, 2.45vw, 36px);
+  }
+  & .recordName button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  & .portraitGrid li > p {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  & .weeklyRecord {
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    font-size: 15px;
+  }
+  & .weeklyRecord > .text {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  & .recordMore {
+    text-align: center;
+    margin-top: 38px;
+  }
+  @media (max-width: 1050px) {
+    & .portraitGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 790px) {
+    & .portraitGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 14px;
+    }
+    & .onRecord {
+      margin-top: 24px;
+    }
+    & .recordTools {
+      font-size: 14px;
+      gap: 8px;
+      width: 100%;
+    }
+    & .colorToggle {
+      padding-inline: 10px;
+    }
+    & .recordName {
+      align-items: flex-start;
+    }
+    & .recordName h2 {
+      font-size: clamp(22px, 5.3vw, 29px);
+    }
+    & .recordName button {
+      width: 30px;
+      height: 36px;
+    }
+    & .recordPhoto {
+      margin-bottom: 10px;
+    }
+    & .portraitGrid li > p,
+    & .weeklyRecord {
+      font-size: 14px;
+    }
+    & .primaryColumn:has(> .switchFeed) {
+      --inset: 12px;
+    }
+    & .search input {
+      font-size: 16px;
+      padding-inline: 5px;
+      letter-spacing: -0.04em;
+    }
+    & form.search:not(#ask-question form) button {
+      padding-inline: 12px;
+      font-size: 14px;
+    }
+    & .peopleHits .who {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  @media (max-width: 389px) {
+    & .search input::placeholder {
+      font-size: 14px;
+    }
+    & .search {
+      gap: 0;
+    }
+  }
+}

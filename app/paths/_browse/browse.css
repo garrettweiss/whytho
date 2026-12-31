@@ -1,0 +1,853 @@
+.explore .paths.concerns.issues.edition.browse {
+  & .logo .tagline {
+    display: block;
+    color: var(--ink);
+    font:
+      650 15px/1.3 var(--font-face-body),
+      sans-serif;
+    letter-spacing: -0.025em;
+    text-transform: none;
+    margin-top: 4px;
+  }
+  & .entry img,
+  & .recordPhoto img {
+    filter: none;
+  }
+  @media (min-width: 791px) {
+    & .browsePanel {
+      position: sticky;
+      top: 12px;
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+  & .wrap:has(.browseLayout),
+  & header .wrap {
+    width: min(1280px, 93%);
+  }
+  & .browseLayout {
+    display: grid;
+    grid-template-columns: minmax(375px, 35%) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 60px);
+    align-items: start;
+    margin: 18px 0 80px;
+  }
+  & .browsePanel {
+    background: #f5f5f7;
+    padding: 22px 24px 28px;
+    border-radius: 24px;
+    min-width: 0;
+  }
+  & .browsePanel section + section {
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  & .filterTitle,
+  & .filterTitle > div,
+  & .selectedOffice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  & .filterTitle h2 {
+    font-size: 25px;
+  }
+  & .filterTitle :is(button, a),
+  & .topicPicker summary {
+    font-weight: 750;
+    color: var(--accent);
+    font-size: 15px;
+    cursor: pointer;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+  }
+  & .areaKinds {
+    border: 0;
+    background: white;
+    padding: 4px;
+    border-radius: 30px;
+    margin-top: 13px;
+    gap: 0;
+  }
+  & .areaKinds button {
+    flex: 1;
+    border: none;
+    min-height: 38px;
+    border-radius: 22px;
+    font-size: 15px;
+  }
+  & .areaKinds button[aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+  }
+  & .geo input,
+  & .facePicker input {
+    background: white;
+    border: 1px solid #c8c8cc;
+    border-radius: 14px;
+    height: 46px;
+    padding-inline: 14px;
+    font-size: 16px;
+    width: 100%;
+  }
+  & .geo input {
+    padding-right: 40px;
+  }
+  & .geoResults {
+    width: 100%;
+    top: 48px;
+  }
+  & .geoMeta small {
+    display: none;
+  }
+  & .facePicker input {
+    margin: 12px 0 16px;
+  }
+  & .faces {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    align-items: start;
+    scrollbar-width: thin;
+
+    padding: 9px 6px 12px;
+    overscroll-behavior-x: contain;
+  }
+  & .faces a {
+    flex: 0 0 clamp(102px, 29%, 124px);
+    min-width: 0;
+    padding: 3px;
+  }
+  & .faces > a:focus-visible {
+    outline-offset: -2px;
+  }
+  & .faces > span {
+    flex: none;
+    width: 1px;
+    align-self: stretch;
+  }
+  & .faces p {
+    grid-column: 1/-1;
+  }
+  & .faces a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    line-height: 1.2;
+  }
+  & .face {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #e2e2e7;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  & .face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    min-height: 0;
+  }
+  & .faces a:is(:hover, [aria-current]) {
+    text-decoration: none;
+    color: var(--accent);
+  }
+  & .faces b {
+    font-size: 15px;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  & .faces a > span:last-child {
+    font-size: 13px;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  & .topicPicker {
+    display: flex;
+    flex-direction: column;
+  }
+  & .topicPicker details {
+    order: 3;
+  }
+  & .resultRow {
+    border-bottom: 1px solid var(--line);
+  }
+  & .resultRow .entry {
+    border: 0;
+  }
+  & .resultTopics {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: var(--accent);
+    font-weight: 750;
+    font-size: 15px;
+    padding-top: 20px;
+  }
+  & .resultTopics + .entry {
+    padding-top: 12px;
+  }
+  @media (min-width: 791px) {
+    & .topicPicker .fewTopics {
+      display: none;
+    }
+    & .topicPicker details:not([open]) + .topicGrid a:nth-child(n + 9) {
+      display: none;
+    }
+    & .resultTopics {
+      padding-left: 68px;
+    }
+  }
+  & .topicGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+  }
+  & .topicPicker .filterTitle {
+    margin-bottom: 8px;
+  }
+  & .topicGrid a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 43px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  & .topicGrid a:is([aria-current], :hover) {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  & .topicGrid a[aria-current] {
+    box-shadow: 0 1px var(--accent);
+  }
+  & .topicPicker summary {
+    margin-top: 8px;
+  }
+  & .topicPicker summary::-webkit-details-marker,
+  & details:not([open]) summary span:last-child,
+  & details[open] summary span:first-child {
+    display: none;
+  }
+  & .browseHead {
+    color: white;
+    border-radius: 24px;
+    background: var(--accent);
+    padding: clamp(20px, 2.3vw, 34px) clamp(20px, 2.3vw, 34px) 12px;
+  }
+  & .browseHead h1 {
+    font-size: clamp(34px, 4vw, 58px);
+    color: white;
+  }
+  & .browseHead .search {
+    margin-top: 18px;
+    border: none;
+  }
+  & .selectedOffice {
+    color: white;
+    margin-top: 10px;
+    font-weight: 650;
+    flex-wrap: wrap;
+  }
+  & .selectedOffice a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  & .askLine > a {
+    color: white;
+    display: none;
+  }
+  & .askLine {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 6px;
+  }
+  & .askLine > button {
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    min-height: 40px;
+    font-size: 15px;
+  }
+  & .browseSort {
+    display: flex;
+    gap: 6px;
+    margin: 22px 0 4px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+  & .browseSort a {
+    padding: 11px 18px;
+    font-weight: 750;
+    color: var(--muted);
+    border-radius: 28px;
+  }
+  & .browseSort a[aria-current] {
+    background: var(--ink);
+    color: white;
+  }
+  & .followIdentity {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  & .nameMatches {
+    display: grid;
+    gap: 10px;
+    font-weight: 650;
+  }
+  & .nameMatches a:hover {
+    color: var(--accent);
+  }
+  & .browseResults .recordTools {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  & .tabPeople.portraitGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 12px;
+    gap: 32px 18px;
+    padding: 0;
+    list-style: none;
+  }
+  & .tabPeople .recordPhoto {
+    aspect-ratio: 1;
+    border-radius: 0;
+  }
+  & .tabPeople .recordName h2 {
+    font-size: clamp(24px, 2.1vw, 30px);
+    overflow-wrap: anywhere;
+  }
+  & .tabPeople li {
+    display: flex;
+    flex-direction: column;
+  }
+  & .tabPeople .recordPhoto {
+    flex: none;
+  }
+  & .tabPeople .recordName {
+    align-items: flex-start;
+  }
+
+  & .tabPeople .weeklyRecord {
+    gap: 0;
+    margin-top: 12px;
+    padding-top: 6px;
+  }
+  & .tabPeople .weeklyRecord b {
+    padding-top: 8px;
+  }
+  & [data-response="red"] {
+    --badge: #ae1929;
+  }
+  & [data-response="green"] {
+    --badge: #006b48;
+  }
+  & [data-response="yellow"] {
+    --badge: #ffcf39;
+    --badge-text: #231b00;
+  }
+  & [data-response="unknown"] {
+    --badge: #47474e;
+  }
+  & [data-response] {
+    position: relative;
+    outline: none;
+  }
+  & [data-response]:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  & [data-response]::after {
+    content: attr(data-badge);
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: var(--badge);
+    color: var(--badge-text, white);
+    border-radius: 7px;
+    padding: 6px 9px;
+    box-shadow: 0 1px 5px #0002;
+    font:
+      750 14px/1.2 var(--font-face-body),
+      sans-serif;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  & :is(.face, .portrait)[data-response] {
+    overflow: visible;
+    aspect-ratio: 1;
+  }
+  @media (min-width: 791px) {
+    & .entry .portrait[data-response] {
+      position: absolute;
+    }
+  }
+  & :is(.face, .portrait)[data-response] img {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  & :is(.face, .portrait)[data-response]::after {
+    content: attr(data-label);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -4px;
+    padding: 3px 7px;
+    font-size: 13px;
+  }
+  & .portrait[data-response="yellow"]::after {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.05;
+  }
+  & .portrait[data-response]::after {
+    bottom: -9px;
+    font-size: 12px;
+    padding: 2px 5px;
+  }
+  & [data-tooltip][aria-pressed] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: auto;
+    height: auto;
+    min-height: 34px;
+    gap: 5px;
+    flex: none;
+    font-size: 14px;
+    font-weight: 750;
+    border: 1px solid #cccdd1;
+    color: var(--ink);
+    background: white;
+    border-radius: 22px;
+    padding: 6px 11px;
+  }
+  & [data-tooltip][aria-pressed]::before {
+    content: attr(data-tooltip);
+    order: 2;
+  }
+  & [data-tooltip][aria-pressed]::after {
+    display: none;
+  }
+  & [data-tooltip][aria-pressed] svg {
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+  }
+  & [data-tooltip][aria-pressed="true"] {
+    color: white;
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  & [data-tooltip][aria-pressed="true"] svg {
+    color: #ffce41;
+  }
+  & .tabPeople li > button[data-tooltip],
+  & .officialOverview button[data-tooltip] {
+    margin-top: 12px;
+    align-self: flex-start;
+  }
+  & .followIdentity {
+    gap: 12px;
+  }
+  & .officialOverview .recordPhoto {
+    aspect-ratio: 1;
+    margin: 0 0 18px;
+  }
+  & .officialOverview h1 {
+    font-size: clamp(34px, 3.25vw, 48px);
+    color: var(--ink);
+  }
+  & .officialOverview p {
+    margin: 5px 0;
+    color: var(--muted);
+  }
+  & .officialOverview button[data-tooltip][aria-pressed] {
+    display: flex;
+  }
+  & .officialOverview .officialRate {
+    margin-top: 16px;
+    color: var(--ink);
+  }
+  & .browseHead.compactSearch {
+    padding: clamp(12px, 1.4vw, 18px) clamp(12px, 1.6vw, 20px) 4px;
+  }
+  & .browseHead.compactSearch .search {
+    margin-top: 10px;
+    padding: 4px;
+  }
+  & .browseHead.compactSearch .search:first-child {
+    margin-top: 0;
+  }
+  & .browseHead.compactSearch .search :is(input, button) {
+    min-height: 40px;
+    height: 40px;
+    padding-block: 0;
+  }
+  & .browseHead.compactSearch h1 {
+    font-size: clamp(26px, 3vw, 36px);
+  }
+  & .officialLayout .browseResults .entry {
+    padding-left: 0;
+  }
+  & .officialLayout .browseResults .resultTopics {
+    padding-left: 0;
+  }
+  @media (max-width: 360px) {
+    & .tabPeople .recordPhoto[data-response]::after {
+      left: 4px;
+      right: 4px;
+      padding: 4px;
+      text-align: center;
+      white-space: normal;
+    }
+  }
+  & .officialOverview .recordPhoto {
+    cursor: help;
+  }
+  & .officialLayout .entry .stamp {
+    padding-left: 0;
+    margin: 0;
+  }
+  & .officialLayout .browseSort {
+    justify-content: flex-start;
+  }
+  @media (max-width: 790px) {
+    & .officialOverview {
+      display: grid;
+      grid-template-columns: 36% 1fr;
+      gap: 10px 14px;
+      align-items: center;
+    }
+    & .officialOverview .recordPhoto {
+      margin: 0;
+    }
+    & .officialOverview h1 {
+      font-size: 29px;
+    }
+    & .officialOverview p {
+      font-size: 14px;
+    }
+    & .officialOverview .officialRate {
+      grid-column: 1/-1;
+      margin: 0;
+    }
+    & .officialOverview button[data-tooltip] {
+      margin-top: 6px;
+    }
+    & .officialOverview .recordPhoto[data-response]::after {
+      right: 5px;
+      left: 5px;
+      text-align: center;
+      white-space: normal;
+      text-wrap: balance;
+    }
+  }
+  @media (max-width: 520px) {
+    & .recordPhoto[data-response]::after {
+      font-size: 13px;
+      left: 5px;
+      bottom: 6px;
+      padding: 5px 6px;
+    }
+    & .followIdentity {
+      width: 100%;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    & .followIdentity > button[data-tooltip] {
+      padding-inline: 8px;
+      font-size: 13px;
+    }
+  }
+  & .faces a[aria-current] b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & .tabPeople li > p.party {
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  & .savedPeople summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--accent);
+    padding-block: 6px;
+  }
+  & .savedPeople div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  & .savedPeople button {
+    color: var(--accent);
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  & .savedPeople small {
+    display: block;
+  }
+  & .geoMeta .savedLabel {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  & .geoMeta .backHome {
+    font-weight: 700;
+  }
+  @media (max-width: 1140px) {
+    & .tabPeople.portraitGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 14px;
+    }
+  }
+  @media (max-width: 520px) {
+    & .tabPeople .recordName h2 {
+      font-size: 22px;
+    }
+    & .tabPeople .recordName {
+      gap: 2px;
+    }
+  }
+  & .browseSummary,
+  & .browseMatches {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+  }
+  & .browseSummary a,
+  & .browseMatches a {
+    padding: 7px 12px;
+    border-radius: 16px;
+    background: var(--wash);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  & .browseGroup .filterTitle {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 3px solid var(--ink);
+  }
+  & .browseGroup .entry {
+    border: none;
+  }
+  & .browseResults {
+    min-width: 0;
+  }
+  @media (min-width: 791px) and (max-width: 1020px) {
+    & .browseLayout {
+      grid-template-columns: 335px minmax(0, 1fr);
+      gap: 22px;
+    }
+    & .browsePanel {
+      padding: 18px 14px;
+    }
+    & .browseSort a {
+      padding: 10px;
+      font-size: 14px;
+    }
+    & .browseResults .entry {
+      padding-left: 0;
+    }
+    & .browseResults .entry .portrait {
+      position: relative;
+      left: auto;
+    }
+  }
+  @media (max-width: 790px) {
+    & .mobileResults {
+      scroll-margin-top: 140px;
+    }
+    & .askLine > a {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin-right: auto;
+      padding-left: 6px;
+    }
+    & .browseHead .genericTitle {
+      position: absolute;
+      clip-path: inset(50%);
+      height: 1px;
+      width: 1px;
+      overflow: hidden;
+    }
+    & .genericTitle + .search {
+      margin-top: 0;
+    }
+    & .facePicker {
+      position: relative;
+    }
+    & .facePicker .filterTitle {
+      margin-bottom: 14px;
+      min-height: 38px;
+    }
+    & .facePicker input {
+      position: absolute;
+      left: 98px;
+      top: 4px;
+      width: calc(100% - 98px);
+      padding-inline: 10px;
+    }
+    & .topicPicker {
+      position: relative;
+    }
+    & .topicPicker summary {
+      margin: 0;
+    }
+    & .topicPicker details {
+      position: absolute;
+      top: 9px;
+      right: 0;
+    }
+    & .topicPicker:has(details) .filterTitle {
+      padding-right: 95px;
+    }
+    & .topicPicker details:not([open]) + .topicGrid a:nth-child(n + 5) {
+      display: none;
+    }
+    & .faces b {
+      text-wrap: balance;
+    }
+
+    & .browseLayout {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    & .browseLayout > * {
+      width: 100%;
+    }
+    & .browsePanel {
+      padding: 12px 14px 10px;
+      border-radius: 18px;
+    }
+    & .browsePanel section + section {
+      padding-top: 9px;
+      margin-top: 10px;
+    }
+    & .filterTitle h2 {
+      font-size: 20px;
+    }
+    & .areaKinds {
+      margin-top: 6px;
+    }
+    & .areaKinds button {
+      font-size: 14px;
+      min-height: 34px;
+    }
+    & .logo .tagline {
+      font-size: 13px;
+      text-wrap: balance;
+      max-width: calc(100vw - 175px);
+    }
+
+    & .faces a {
+      flex-basis: 94px;
+    }
+    & .faces {
+      gap: 6px;
+    }
+    & .faces b {
+      font-size: 14px;
+    }
+    & .faces a > span:last-child {
+      font-size: 13px;
+    }
+    & .facePicker input {
+      margin: 5px 0 12px;
+      height: 40px;
+    }
+    & .topicPicker .filterTitle {
+      margin-bottom: 0;
+    }
+    & .topicGrid {
+      column-gap: 12px;
+    }
+    & .topicGrid a {
+      min-height: 38px;
+      font-size: 14px;
+    }
+
+    & .browseHead {
+      padding: 14px 12px 2px;
+      border-radius: 16px;
+    }
+    & .browseHead h1 {
+      font-size: 30px;
+    }
+    & .browseHead .search {
+      margin-top: 10px;
+    }
+    & .browseSort {
+      margin: 13px 0 0;
+      gap: 2px;
+      padding-bottom: 10px;
+      justify-content: space-between;
+    }
+    & .browseSort a {
+      font-size: clamp(13px, 3.7vw, 16px);
+      padding: 10px 9px;
+    }
+    & .selectedOffice {
+      font-size: 14px;
+    }
+  }
+}
+
+.explore .paths.concerns.issues.edition.browse .responseTip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  background: var(--ink);
+  color: white;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #0002;
+}
+.explore .paths.concerns.issues.edition.browse .responseTip[hidden] {
+  display: none;
+}
+.explore .paths.concerns.issues.edition.browse .responseTip strong {
+  display: block;
+  margin-bottom: 2px;
+}

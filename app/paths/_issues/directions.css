@@ -1,0 +1,122 @@
+.paths.concerns.issues.edition {
+  --ink: #07382b;
+  --accent: #006343;
+  --wash: #ddf8eb;
+  --pop: #bdff61;
+  --line: #bfdacf;
+  --muted: #406357;
+  background: #f5fcfa;
+  & header {
+    background: transparent;
+    color: var(--ink);
+  }
+  & .logo {
+    letter-spacing: -0.09em;
+  }
+  & .logo span {
+    color: #008358;
+  }
+  & nav a[aria-current] {
+    border-color: var(--accent);
+  }
+  & .cta {
+    background: var(--accent);
+    color: white;
+  }
+  & .rail {
+    background: transparent;
+  }
+  & .areaBlock {
+    border-radius: 24px;
+  }
+  & .issueLinks a {
+    border: 0;
+    padding: 9px 12px;
+    border-radius: 18px;
+  }
+  & .issueLinks a:hover {
+    background: var(--wash);
+  }
+  & .issueLinks a[aria-current] {
+    background: var(--pop);
+    box-shadow: none;
+  }
+  & .primaryColumn:has(> .switchFeed) {
+    --inset: clamp(16px, 2.3vw, 36px);
+    background: var(--accent);
+    border-radius: 26px 26px 0 0;
+    & > h1 {
+      color: white;
+      margin: var(--inset) var(--inset) 0;
+      font-size: clamp(29px, 4vw, 54px);
+    }
+    & > .search {
+      margin-inline: var(--inset);
+      border: 0;
+    }
+    & > .promptAsk {
+      margin-inline: var(--inset);
+    }
+    & > .promptAsk > button {
+      color: var(--pop);
+    }
+    & > .switchFeed {
+      background: #f5fcfa;
+      padding-top: 20px;
+    }
+  }
+  & form.search:not(#ask-question form) button {
+    background: var(--pop);
+    color: var(--ink);
+  }
+  & .feedViews {
+    gap: 4px;
+    border: none;
+  }
+  & .feedViews a {
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 30px;
+  }
+  & .feedViews a[aria-current] {
+    background: var(--ink);
+    color: white;
+  }
+  & .entry .portrait {
+    outline: 3px solid #acedd1;
+    outline-offset: 2px;
+  }
+  & .entry h3 {
+    letter-spacing: -0.045em;
+    line-height: 1.25;
+  }
+  @media (min-width: 791px) {
+    & .gridPath {
+      grid-template-columns: minmax(0, 1fr) min(32vw, 322px);
+      margin-top: 16px;
+    }
+    & .rail {
+      grid-area: 1/2;
+    }
+    & .entry {
+      padding-left: 68px;
+      position: relative;
+    }
+    & .entry .portrait {
+      position: absolute;
+      left: 5px;
+    }
+    & .issueBlock {
+      padding-inline: 12px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .paths.concerns.issues .headerAsk .cta {
+    padding-inline: 10px;
+  }
+  .paths.concerns.issues .logo {
+    font-size: 30px;
+  }
+}
