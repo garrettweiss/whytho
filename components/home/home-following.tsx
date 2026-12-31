@@ -122,3 +122,7 @@ function FollowedProfile({ person }: { person: FollowedPolitician }) {
     <span>{[person.office, state].filter(Boolean).join(" · ") || "Public official"}</span>
   </Link>;
 }
+
+export function useFollowedPoliticians() {
+  return useContext(FollowingContext)?.people ?? [];
+}

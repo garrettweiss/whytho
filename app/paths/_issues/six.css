@@ -1,0 +1,542 @@
+.paths.concerns.issues {
+  & header .wrap {
+    justify-content: space-between;
+    gap: 20px;
+  }
+  & .rail {
+    border: 0;
+    padding: 0;
+    gap: 28px;
+  }
+  & .areaBlock {
+    background: var(--wash);
+    padding: 20px;
+    display: grid;
+    gap: 14px;
+  }
+  & .issueBlock h2 {
+    margin-bottom: 10px;
+  }
+  & .issueLinks a,
+  & .issueLinks summary {
+    display: block;
+    cursor: pointer;
+    padding: 11px 0;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.35;
+    border-bottom: 1px solid var(--line);
+  }
+  & .issueLinks a:is(:hover, [aria-current]) {
+    color: var(--accent);
+    font-weight: 800;
+  }
+  & .issueLinks summary {
+    color: var(--accent);
+    border: 0;
+    font-size: 15px;
+    font-weight: 750;
+    padding-block: 15px;
+  }
+  & .issueLinks summary::-webkit-details-marker {
+    display: none;
+  }
+  & .issueLinks details:not([open]) summary span:last-child,
+  & .issueLinks details[open] summary span:first-child,
+  & .issueBlock select {
+    display: none;
+  }
+  & .primaryColumn {
+    gap: 16px;
+  }
+  & .promptAsk > button {
+    font-size: 15px;
+    min-height: 36px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & .promptAsk {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -10px;
+    padding-right: 5px;
+  }
+  & .geo[aria-busy="true"] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  & .geo:has(.areaField[hidden]) .areaKinds {
+    margin-bottom: 0;
+  }
+  & .areaKinds {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #d6c9eb;
+    margin-bottom: 14px;
+    gap: 5px;
+  }
+  & .areaKinds button {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--muted);
+    min-height: 42px;
+    border-bottom: 3px solid transparent;
+  }
+  & .areaKinds button:is(:hover, [aria-pressed="true"]) {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  & .areaField {
+    position: relative;
+  }
+  & .inlineReply {
+    padding: 22px;
+    background: var(--wash);
+    display: grid;
+    gap: 15px;
+    white-space: pre-wrap;
+  }
+  & .story {
+    margin: clamp(32px, 6vw, 88px) auto;
+    max-width: 1060px;
+  }
+  & .intro,
+  & .story section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 36px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  & .story .intro {
+    background: var(--wash);
+    padding: clamp(24px, 4vw, 54px);
+    align-items: center;
+    border: 0;
+    margin-bottom: 16px;
+  }
+  & .story h1 {
+    font-size: clamp(52px, 6vw, 82px);
+    max-width: 10ch;
+  }
+  & .story h1 span {
+    color: #bc277b;
+  }
+  & .story p {
+    font-size: clamp(17px, 1.55vw, 20px);
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+  }
+  & .story .intro p {
+    font-size: clamp(21px, 2vw, 28px);
+    font-weight: 650;
+    line-height: 1.36;
+    letter-spacing: -0.035em;
+  }
+  & .story section a {
+    color: var(--accent);
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & .story section:last-child {
+    border-bottom: 0;
+  }
+  & .coming .intro {
+    background: var(--accent);
+    color: white;
+    margin-bottom: 26px;
+  }
+  & .coming h1 {
+    color: white;
+  }
+  & .coming strong {
+    display: block;
+    color: var(--pop);
+    margin-bottom: 14px;
+    font-size: 20px;
+  }
+  & button {
+    cursor: pointer;
+  }
+  & .askPopup {
+    margin: auto;
+    width: min(560px, 94vw);
+    max-height: 90dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: none;
+    background: white;
+    color: var(--ink);
+    border-radius: 20px;
+  }
+  & .askPopup::backdrop {
+    background: rgb(22 9 53 / 0.58);
+  }
+  & .dialogBody {
+    padding: 28px;
+    display: grid;
+    gap: 18px;
+  }
+  & .dialogBody .row {
+    flex-wrap: nowrap;
+  }
+  & .dialogBody h2:focus {
+    outline: none;
+  }
+  & .dialogBody input[type="search"] {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+  }
+  & .choices button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  & .choices button:hover,
+  & .recipient {
+    background: var(--wash);
+  }
+  & .recipient {
+    padding: 16px;
+  }
+  & .recipient button {
+    margin-top: 10px;
+  }
+  & .dialogBody #ask-question {
+    padding: 0;
+    border: none;
+  }
+  & .dialogBody #ask-question > div {
+    grid-template-columns: 1fr;
+  }
+  & .dialogBody #ask-question h2 {
+    font-size: 20px;
+  }
+  & .dialogBody .primary {
+    justify-self: start;
+  }
+}
+body:has(.askPopup[open]) {
+  overflow: hidden;
+}
+@media (min-width: 791px) and (max-width: 1000px) {
+  .paths.concerns.issues .gridPath {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .paths.concerns.issues .rail {
+    grid-area: 1/1;
+  }
+  .paths.concerns.issues .areaBlock {
+    padding: 14px;
+  }
+}
+@media (max-width: 1000px) {
+  .paths.concerns.issues header .wrap {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .paths.concerns.issues nav {
+    width: 100%;
+  }
+}
+@media (max-width: 790px) {
+  .paths.concerns.issues {
+    & .rail {
+      order: -1;
+      gap: 12px;
+    }
+    & .areaBlock {
+      padding: 12px 14px;
+      gap: 5px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .areaKinds {
+      margin-bottom: 10px;
+    }
+
+    & .areaBlock .picker {
+      min-width: 0;
+    }
+    & .areaBlock .picker form {
+      flex: 1 1 200px;
+      padding: 3px;
+    }
+    & .areaBlock .picker select {
+      padding: 0 5px;
+    }
+    & .areaBlock h2,
+    & .issueBlock h2 {
+      font-size: 17px;
+      margin: 0;
+      white-space: nowrap;
+    }
+    & .issueBlock {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 20px;
+      padding-inline: 10px;
+    }
+    & .issueBlock .issueLinks {
+      display: none;
+    }
+    & .issueBlock select {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-height: 46px;
+    }
+    & .gridPath {
+      gap: 22px;
+      margin-top: 16px;
+    }
+    & .dialogBody {
+      padding: 20px;
+    }
+    & .primaryColumn {
+      gap: 12px;
+    }
+    & .story section,
+    & .story .intro {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    & .story section {
+      padding: 24px 0;
+    }
+    & .story h1 {
+      max-width: none;
+      font-size: clamp(36px, 8vw, 50px);
+    }
+    & .story .intro {
+      margin-bottom: 6px;
+    }
+    & .coming .intro {
+      margin-bottom: 20px;
+    }
+  }
+}
+@media (max-width: 520px) {
+  .paths.concerns.issues nav {
+    justify-content: space-between;
+    gap: 6px;
+    font-size: clamp(13px, 3.6vw, 15px);
+  }
+  .paths.concerns.issues .cta {
+    padding-inline: 14px;
+  }
+}
+.paths.issues {
+  & .geo {
+    position: relative;
+    min-width: 0;
+  }
+  & .geo input {
+    width: 100%;
+    background: white;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    padding: 13px 36px 13px 15px;
+    border-radius: 24px;
+    font-size: 16px;
+    text-overflow: ellipsis;
+  }
+  & .areaField:after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: 19px;
+    width: 8px;
+    height: 8px;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+  & .geoResults {
+    position: absolute;
+    top: 54px;
+    left: 0;
+    width: max(100%, 315px);
+    max-height: min(43dvh, 390px);
+    z-index: 5;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: white;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 12px 26px #22114b24;
+  }
+  & .geoResults button,
+  & .geoResults p {
+    text-align: left;
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 15px;
+  }
+  & .geoResults button:is(:hover, [aria-selected="true"]) {
+    background: var(--wash);
+    color: var(--accent);
+    filter: none;
+  }
+  & .geoMeta {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+    justify-items: start;
+    font-size: 15px;
+  }
+  & .geoMeta a {
+    font-weight: 750;
+  }
+  & .geoMeta button.primary {
+    color: var(--accent);
+    background: none;
+    min-height: 30px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 0;
+  }
+  & .feedViews {
+    display: flex;
+    gap: 26px;
+    border-bottom: 1px solid var(--line);
+    font-size: 17px;
+    font-weight: 750;
+  }
+  & .feedViews a {
+    padding: 10px 0;
+    color: var(--muted);
+    border-bottom: 4px solid transparent;
+  }
+  & .feedViews a[aria-current] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  & .votePair {
+    display: inline-flex;
+    align-items: center;
+    background: var(--wash);
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  & .votePair :is(button, a) {
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+  }
+  & .votePair button:disabled {
+    cursor: default;
+    color: var(--muted);
+    filter: none;
+  }
+  & .votePair :is(button:enabled:hover, a:hover, button[aria-pressed="true"]) {
+    background: var(--accent);
+    color: white;
+  }
+  & .votePair span {
+    padding: 0 13px 0 4px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  & .votePair output {
+    min-width: 16px;
+    text-align: center;
+    color: var(--ink);
+  }
+  & .actions {
+    gap: 12px;
+  }
+}
+@media (max-width: 790px) {
+  .paths.issues .geoResults {
+    left: auto;
+    right: 0;
+    width: min(340px, calc(100vw - 48px));
+  }
+  .paths.issues .feedViews {
+    font-size: 16px;
+  }
+  .paths.issues .geoMeta {
+    margin-top: 6px;
+    gap: 0;
+  }
+}
+.paths.issues .geoMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: center;
+}
+.paths.issues .geoMeta small {
+  flex-basis: 100%;
+  margin: 0;
+}
+.paths.issues .geoMeta a {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--accent);
+}
+.paths.issues .geoMeta button.primary {
+  font-size: 14px;
+}
+@media (max-width: 790px) {
+  .paths.concerns.issues header .wrap {
+    justify-content: space-between;
+  }
+  .paths.concerns.issues .areaBlock h2 {
+    margin: 0;
+  }
+  .paths.concerns.issues .geoResults {
+    width: 100%;
+  }
+}
+.paths.issues .selectedIssue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.paths.issues .selectedIssue h2 {
+  font-size: 21px;
+}
+.paths.issues .selectedIssue a {
+  font-size: 15px;
+}
+.paths.issues .issueLinks a[aria-current] {
+  background: var(--wash);
+  padding-left: 12px;
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+@media (min-width: 791px) and (max-width: 1000px) {
+  .paths.concerns.issues .areaKinds button {
+    font-size: 14px;
+  }
+  .paths.concerns.issues header .wrap {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 355px) {
+  .paths.concerns.issues .areaKinds button {
+    font-size: 14px;
+  }
+}
