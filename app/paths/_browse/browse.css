@@ -358,8 +358,8 @@
   & .tabPeople .weeklyRecord b {
     padding-top: 8px;
   }
-  & [data-response="red"] {
-    --badge: #ae1929;
+  & [data-response="red"]::after {
+    display: none;
   }
   & [data-response="green"] {
     --badge: #006b48;

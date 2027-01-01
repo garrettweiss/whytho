@@ -13,13 +13,13 @@ export function responseFrame(summary: ReturnType<typeof responseSummary>) {
   const label = {
     green: "Good",
     yellow: "Neutral",
-    red: "Bad",
+    red: "",
     unknown: "No rate",
   }[color];
   const range = {
     green: "Good response rate · 75% or higher",
     yellow: "Neutral response rate · 40% to under 75%",
-    red: "Bad response rate · Below 40%",
+    red: "Official responses",
     unknown: "No response rate",
   }[color];
   const record = !total
@@ -32,6 +32,10 @@ export function responseFrame(summary: ReturnType<typeof responseSummary>) {
         " " +
         (total === 1 ? "question" : "questions") +
         " with an official response";
+  // Keep the factual response count on hover and tap during launch.
+  if (color === "red") {
+    return { "data-response": color, "data-range": range, "data-record": record };
+  }
   return {
     "data-response": color,
     "data-label": rate === null ? label : label + " rate",

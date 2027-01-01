@@ -119,7 +119,7 @@ test("Every question counts once, regardless of votes or number of official answ
 });
 
 import { responseFrame } from "./frame";
-test("Badges distinguish low, medium, high and missing response rates", () => {
+test("Response ranges distinguish low, medium, high and missing response rates", () => {
   assert.deepEqual(
     [null, 0, 39.9, 40, 74.99, 75, 100].map(
       (v) =>
@@ -129,6 +129,14 @@ test("Badges distinguish low, medium, high and missing response rates", () => {
     ),
     ["unknown", "red", "red", "yellow", "yellow", "green", "green"],
   );
+});
+test("Low rates show only the response record during launch", () => {
+  const frame = responseFrame(responseSummary([{ responses: [] }], true));
+  assert.deepEqual(frame, {
+    "data-response": "red",
+    "data-range": "Official responses",
+    "data-record": "0 of 1 question with an official response",
+  });
 });
 test("Filtering by issue does not change the all-question response rate", () => {
   const all = [
